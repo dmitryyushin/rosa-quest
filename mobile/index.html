@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Роза Квест</title><style>
+html,body{height:100%;margin:0;overflow:hidden;background:#bed4ed;font:13px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#status{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#182638;background:#ffffffdf;padding:14px 20px;border-radius:4px;box-shadow:0 2px 20px #0001}
+#hint,#stats{position:fixed;z-index:2;bottom:15px;left:16px;padding:8px 11px;background:#1022389c;color:white;border-radius:3px;pointer-events:none}
+#stats{left:auto;right:16px;font-variant-numeric:tabular-nums}
+#mobileViews,#movePad{display:none;position:fixed;z-index:4;touch-action:none}
+#mobileViews{display:flex;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100vw - 130px));gap:5px}
+#mobileViews button{flex:1;min-width:0;min-height:44px;background:#102238d9;border:1px solid #ffffff45;border-radius:6px;color:white;font:600 12px -apple-system,BlinkMacSystemFont,Arial,sans-serif;cursor:pointer;padding:7px 5px}
+#mobileViews button.active{background:#ffcf00;color:#172131;border-color:#ffe272}
+#movePad{left:max(16px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:106px;height:106px;border-radius:50%;border:1px solid #ffffff80;background:#10223878;box-sizing:border-box;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
+#moveKnob{display:block;width:40px;height:40px;border-radius:50%;background:#ffffffb5;box-shadow:0 2px 6px #0005;pointer-events:none}
+@media (pointer:coarse),(max-width:760px){#mobileViews{display:flex;left:max(132px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;transform:none}#movePad{display:flex}#hint{display:none}#stats{top:calc(8px + env(safe-area-inset-top));bottom:auto;font-size:10px;padding:5px;max-width:55%}canvas{cursor:default}}
+@media (pointer:coarse) and (orientation:landscape){#mobileViews{left:auto;width:min(380px,65vw)}#movePad{width:94px;height:94px}}
+body.rq-mobile #mobileViews{display:flex;left:max(132px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;transform:none}body.rq-mobile #movePad{display:flex}body.rq-mobile #hint{display:none}body.rq-mobile #stats{top:calc(8px + env(safe-area-inset-top));bottom:auto;font-size:10px;padding:5px;max-width:55%}[hidden]{display:none!important}
+</style></head><body><div id="status">Загрузка…</div><div id="hint">WASD · мышь · 1–3</div><div id="stats" hidden></div><nav id="mobileViews" aria-label="Ракурсы" hidden><button data-view="0">Слева</button><button data-view="1">Справа</button><button data-view="2">Интерьер</button></nav><div id="movePad" role="group" aria-label="Джойстик движения" hidden><span id="moveKnob"></span></div><script>window.__rosaProfile="mobile"</script><script type="module" src="./rosa_publish_bundle.js?v=20261229r6"></script></body></html>
