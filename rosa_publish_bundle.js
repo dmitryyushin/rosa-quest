@@ -4310,7 +4310,10 @@ uniform sampler2D rqFrostPattern;`),r.fragmentShader=r.fragmentShader.replace("#
         float rqInner=1.-smoothstep(.451,.467,rqRR);`,l=o?`float rqFrontWall=smoothstep(-6.26,-6.18,rqLocal.z)*smoothstep(4.24,4.29,rqLocal.x)*(1.-smoothstep(10.08,10.14,rqLocal.x));
         float rqRearWall=(1.-smoothstep(-10.92,-10.86,rqLocal.z))*smoothstep(4.24,4.29,rqLocal.x)*(1.-smoothstep(10.08,10.14,rqLocal.x));
         float rqSideWall=max(smoothstep(10.46,10.50,rqLocal.x),1.-smoothstep(3.84,3.90,rqLocal.x))*smoothstep(-10.78,-10.66,rqLocal.z)*(1.-smoothstep(-6.30,-6.20,rqLocal.z));
-        float rqWallY=smoothstep(3.08,3.14,rqLocal.y)*(1.-smoothstep(6.07,6.13,rqLocal.y));
+        // Exterior front cladding has four continuous sheets reaching the pitched roof.
+        // Leave the interior, rear wall, side wall and separate clock applique unchanged.
+        float rqFrontGable=smoothstep(-6.075,-6.050,rqLocal.z)*rqFrontWall;
+        float rqWallY=smoothstep(3.08,3.14,rqLocal.y)*(1.-smoothstep(6.07+.66*rqFrontGable,6.13+.66*rqFrontGable,rqLocal.y));
         float rqPanelMask=clamp(max(rqFrontWall,max(rqRearWall,rqSideWall))*rqWallY*(1.-rqFrame),0.,1.);
         float rqPanelU=rqLocal.x;
         float rqPeriod=1.45,rqShift=5.733,rqSector=1.;
